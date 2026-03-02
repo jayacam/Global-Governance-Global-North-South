@@ -1,0 +1,1729 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Contemp World</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Governance & Global Divides | Interactive Study Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f172a;
+            --accent: #3b82f6;
+            --secondary: #8b5cf6;
+            --highlight: #f59e0b;
+            --success: #10b981;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            min-height: 100vh;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, .display-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        .glass-panel {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .topic-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .topic-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.5s;
+        }
+        
+        .topic-card:hover::before {
+            left: 100%;
+        }
+        
+        .topic-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.3);
+        }
+        
+        .expandable-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s;
+            opacity: 0;
+        }
+        
+        .expandable-content.active {
+            max-height: 2000px;
+            opacity: 1;
+        }
+        
+        .chevron {
+            transition: transform 0.3s ease;
+        }
+        
+        .chevron.active {
+            transform: rotate(180deg);
+        }
+        
+        .organ-card {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+            border-left: 4px solid #3b82f6;
+            transition: all 0.3s ease;
+        }
+        
+        .organ-card:hover {
+            border-left-color: #8b5cf6;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(139, 92, 246, 0.2) 100%);
+        }
+        
+        .characteristic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .char-card {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .char-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            transition: width 0.3s ease;
+        }
+        
+        .char-card:hover::after {
+            width: 100%;
+        }
+        
+        .char-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(139, 92, 246, 0.5);
+        }
+        
+        .flashcard {
+            perspective: 1000px;
+            height: 200px;
+            cursor: pointer;
+        }
+        
+        .flashcard-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        
+        .flashcard.flipped .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .flashcard-front, .flashcard-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .flashcard-back {
+            transform: rotateY(180deg);
+            background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+            color: white;
+        }
+        
+        .tab-btn {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .tab-btn::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: #3b82f6;
+            transition: width 0.3s ease;
+        }
+        
+        .tab-btn.active::after {
+            width: 80%;
+        }
+        
+        .tab-btn.active {
+            color: #60a5fa;
+            background: rgba(59, 130, 246, 0.1);
+        }
+        
+        .progress-bar {
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            overflow: hidden;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        .floating-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            z-index: -1;
+            animation: float 20s infinite ease-in-out;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            33% { transform: translate(30px, -30px); }
+            66% { transform: translate(-20px, 20px); }
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 2rem;
+            border-left: 2px solid rgba(59, 130, 246, 0.3);
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 0;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(245, 158, 11, 0.05) 100%);
+            border-left: 4px solid #f59e0b;
+        }
+        
+        .quiz-option {
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        
+        .quiz-option:hover {
+            background: rgba(59, 130, 246, 0.2);
+            transform: translateX(5px);
+        }
+        
+        .quiz-option.correct {
+            background: rgba(16, 185, 129, 0.3);
+            border-color: #10b981;
+        }
+        
+        .quiz-option.wrong {
+            background: rgba(239, 68, 68, 0.3);
+            border-color: #ef4444;
+        }
+        
+        .typewriter {
+            overflow: hidden;
+            border-right: 2px solid #60a5fa;
+            white-space: nowrap;
+            animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #60a5fa }
+        }
+        
+        .comparison-slider {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            position: relative;
+        }
+        
+        @media (max-width: 768px) {
+            .comparison-slider {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .vs-badge {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, #f59e0b, #ef4444);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            z-index: 10;
+            box-shadow: 0 4px 20px rgba(245, 158, 11, 0.4);
+        }
+        
+        @media (max-width: 768px) {
+            .vs-badge {
+                position: relative;
+                left: auto;
+                top: auto;
+                transform: none;
+                margin: 1rem auto;
+            }
+        }
+        
+        .scroll-indicator {
+            position: fixed;
+            right: 2rem;
+            bottom: 2rem;
+            width: 50px;
+            height: 50px;
+            background: rgba(59, 130, 246, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 40;
+        }
+        
+        .scroll-indicator:hover {
+            background: rgba(59, 130, 246, 0.4);
+            transform: scale(1.1);
+        }
+        
+        .masonry-grid {
+            column-count: 2;
+            column-gap: 1.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .masonry-grid {
+                column-count: 1;
+            }
+        }
+        
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+        }
+        
+        .pulse-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: inherit;
+            animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+        
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 20px rgba(59, 130, 246, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Progress Bar -->
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressBar"></div>
+    </div>
+
+    <!-- Background Elements -->
+    <div class="floating-orb w-96 h-96 bg-blue-600 top-0 left-0"></div>
+    <div class="floating-orb w-80 h-80 bg-purple-600 bottom-0 right-0" style="animation-delay: -5s;"></div>
+    <div class="floating-orb w-64 h-64 bg-amber-500 top-1/2 left-1/2" style="animation-delay: -10s;"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-40 glass-panel border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
+                        <i class="fas fa-globe text-white text-lg"></i>
+                    </div>
+                    <span class="display-font text-xl font-bold gradient-text">Global Studies</span>
+                </div>
+                <div class="hidden md:flex space-x-1">
+                    <button onclick="scrollToSection('topic1')" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium text-gray-300 hover:text-white transition-colors">
+                        Global Governance
+                    </button>
+                    <button onclick="scrollToSection('topic2')" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium text-gray-300 hover:text-white transition-colors">
+                        Global Divides
+                    </button>
+                    <button onclick="scrollToSection('study-tools')" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium text-gray-300 hover:text-white transition-colors">
+                        Study Tools
+                    </button>
+                </div>
+                <button onclick="toggleDarkMode()" class="p-2 rounded-lg hover:bg-white/10 transition-colors">
+                    <i class="fas fa-moon text-gray-300"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="pt-32 pb-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        <div class="max-w-5xl mx-auto text-center relative z-10">
+            <div class="inline-block mb-4 px-4 py-1 rounded-full bg-blue-500/20 border border-blue-500/30 text-blue-300 text-sm font-medium">
+                <i class="fas fa-graduation-cap mr-2"></i>Interactive Study Companion
+            </div>
+            <h1 class="display-font text-5xl md:text-7xl font-bold mb-6 leading-tight">
+                Understanding <span class="gradient-text">Global Governance</span><br>
+                & <span class="gradient-text">Global Divides</span>
+            </h1>
+            <p class="text-xl text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed">
+                Master contemporary international relations through interactive modules, comprehensive case studies, and dynamic learning tools.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <button onclick="scrollToSection('topic1')" class="group px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 rounded-xl font-semibold text-white shadow-lg shadow-blue-500/30 hover:shadow-blue-500/50 transition-all hover:scale-105 flex items-center gap-2">
+                    Start Learning
+                    <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                </button>
+                <button onclick="scrollToSection('study-tools')" class="px-8 py-4 glass-panel rounded-xl font-semibold text-white hover:bg-white/10 transition-all flex items-center gap-2">
+                    <i class="fas fa-tools"></i>
+                    Study Tools
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Topic 1: Contemporary Global Governance -->
+    <section id="topic1" class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-12 text-center">
+                <h2 class="display-font text-4xl font-bold mb-4">Topic 1: Contemporary Global Governance</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto rounded-full"></div>
+            </div>
+
+            <!-- Part A: UN Role -->
+            <div class="mb-16">
+                <div class="topic-card glass-panel rounded-2xl p-6 mb-6" onclick="toggleSection('un-role')">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-blue-500/20 flex items-center justify-center text-blue-400">
+                                <i class="fas fa-landmark text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-white">A. The Role of United Nations</h3>
+                                <p class="text-gray-400 text-sm mt-1">Foundations, History, and Core Functions</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down chevron text-gray-400 text-xl" id="chevron-un-role"></i>
+                    </div>
+                </div>
+
+                <div id="un-role" class="expandable-content active">
+                    <div class="space-y-6">
+                        
+                        <!-- Q1: What is Global Governance -->
+                        <div class="glass-panel rounded-xl p-6 border-l-4 border-blue-500">
+                            <h4 class="text-lg font-semibold text-blue-300 mb-3 flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-full bg-blue-500/20 flex items-center justify-center text-sm">1</span>
+                                What is global governance and why is it necessary?
+                            </h4>
+                            <div class="prose prose-invert max-w-none text-gray-300 leading-relaxed">
+                                <p class="mb-4"><strong class="text-white">Global governance</strong> refers to the collective management of common affairs through international institutions, rules, norms, and processes that transcend national boundaries. It represents the complex web of relationships among states, international organizations, civil society, and private actors addressing transnational issues.</p>
+                                
+                                <div class="highlight-box p-4 rounded-lg mb-4">
+                                    <h5 class="font-semibold text-amber-300 mb-2"><i class="fas fa-exclamation-circle mr-2"></i>Necessity in Today's World:</h5>
+                                    <ul class="list-disc list-inside space-y-1 text-sm">
+                                        <li><strong>Interconnectedness:</strong> Globalization creates deep interdependencies (supply chains, financial markets, pandemics)</li>
+                                        <li><strong>Transnational Challenges:</strong> Climate change, terrorism, cyber threats ignore borders</li>
+                                        <li><strong>Power Asymmetries:</strong> Prevents "might makes right" through multilateral rules</li>
+                                        <li><strong>Collective Action Problems:</strong> Requires coordination for public goods (clean air, ocean health)</li>
+                                        <li><strong>Conflict Prevention:</strong> Provides diplomatic alternatives to warfare</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Q2: Global Problems Requiring Cooperation -->
+                        <div class="glass-panel rounded-xl p-6 border-l-4 border-purple-500">
+                            <h4 class="text-lg font-semibold text-purple-300 mb-3 flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-full bg-purple-500/20 flex items-center justify-center text-sm">2</span>
+                                Global Problems Requiring International Cooperation
+                            </h4>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="char-card p-4 rounded-lg">
+                                    <div class="flex items-center gap-3 mb-2">
+                                        <i class="fas fa-temperature-high text-red-400"></i>
+                                        <h5 class="font-semibold text-white">Climate Change</h5>
+                                    </div>
+                                    <p class="text-sm text-gray-400">Carbon emissions from one nation affect global atmosphere. No single country can solve warming alone—requires Paris Agreement-style coordination.</p>
+                                </div>
+                                <div class="char-card p-4 rounded-lg">
+                                    <div class="flex items-center gap-3 mb-2">
+                                        <i class="fas fa-virus text-green-400"></i>
+                                        <h5 class="font-semibold text-white">Pandemics</h5>
+                                    </div>
+                                    <p class="text-sm text-gray-400">COVID-19 demonstrated how pathogens spread instantaneously. WHO coordination essential for surveillance, vaccine distribution, and travel protocols.</p>
+                                </div>
+                                <div class="char-card p-4 rounded-lg">
+                                    <div class="flex items-center gap-3 mb-2">
+                                        <i class="fas fa-skull-crossbones text-gray-400"></i>
+                                        <h5 class="font-semibold text-white">Terrorism</h5>
+                                    </div>
+                                    <p class="text-sm text-gray-400">Non-state actors operate across borders. Requires intelligence sharing, financial tracking, and unified legal frameworks.</p>
+                                </div>
+                                <div class="char-card p-4 rounded-lg">
+                                    <div class="flex items-center gap-3 mb-2">
+                                        <i class="fas fa-water text-blue-400"></i>
+                                        <h5 class="font-semibold text-white">Ocean Pollution</h5>
+                                    </div>
+                                    <p class="text-sm text-gray-400">Plastic waste and overfishing affect international waters. Requires UNCLOS (Convention on Law of the Sea) compliance.</p>
+                                </div>
+                                <div class="char-card p-4 rounded-lg">
+                                    <div class="flex items-center gap-3 mb-2">
+                                        <i class="fas fa-laptop-code text-cyan-400"></i>
+                                        <h5 class="font-semibold text-white">Cybersecurity</h5>
+                                    </div>
+                                    <p class="text-sm text-gray-400">Digital attacks on infrastructure (power grids, banks) require international norms and attribution agreements.</p>
+                                </div>
+                                <div class="char-card p-4 rounded-lg">
+                                    <div class="flex items-center gap-3 mb-2">
+                                        <i class="fas fa-rocket text-purple-400"></i>
+                                        <h5 class="font-semibold text-white">Space Governance</h5>
+                                    </div>
+                                    <p class="text-sm text-gray-400">Satellite debris, resource extraction, and militarization require Outer Space Treaty frameworks.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Q3: Creation of UN -->
+                        <div class="glass-panel rounded-xl p-6 border-l-4 border-green-500">
+                            <h4 class="text-lg font-semibold text-green-300 mb-3 flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-full bg-green-500/20 flex items-center justify-center text-sm">3</span>
+                                Major Global Events Leading to UN Creation
+                            </h4>
+                            <div class="space-y-4">
+                                <div class="timeline-item pb-4">
+                                    <h5 class="font-bold text-white">World War I (1914-1918)</h5>
+                                    <p class="text-sm text-gray-400 mt-1">The "War to End All Wars" killed 17 million people. Revealed catastrophic failure of balance-of-power diplomacy and secret alliances.</p>
+                                </div>
+                                <div class="timeline-item pb-4">
+                                    <h5 class="font-bold text-white">League of Nations Failure (1920-1946)</h5>
+                                    <p class="text-sm text-gray-400 mt-1">Created after WWI but unable to prevent Japanese invasion of Manchuria (1931), Italian invasion of Ethiopia (1935), or German rearmament.</p>
+                                </div>
+                                <div class="timeline-item pb-4">
+                                    <h5 class="font-bold text-white">World War II (1939-1945)</h5>
+                                    <p class="text-sm text-gray-400 mt-1">Deadliest conflict in human history (70-85 million deaths). Holocaust and atomic bombings demonstrated need for institutionalized peace.</p>
+                                </div>
+                                <div class="timeline-item">
+                                    <h5 class="font-bold text-white">Atlantic Charter (1941) & Dumbarton Oaks (1944)</h5>
+                                    <p class="text-sm text-gray-400 mt-1">Roosevelt and Churchill outlined post-war goals. Later conferences designed UN structure with Security Council veto to ensure Great Power buy-in.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Q4: League of Nations Failure -->
+                        <div class="glass-panel rounded-xl p-6 border-l-4 border-red-500">
+                            <h4 class="text-lg font-semibold text-red-300 mb-3 flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-full bg-red-500/20 flex items-center justify-center text-sm">4</span>
+                                Why Did the League of Nations Fail?
+                            </h4>
+                            <div class="masonry-grid">
+                                <div class="masonry-item glass-panel p-4 rounded-lg border border-red-500/30">
+                                    <h5 class="font-semibold text-red-300 mb-2"><i class="fas fa-user-slash mr-2"></i>Absence of Key Powers</h5>
+                                    <p class="text-sm text-gray-300">USA never joined despite Wilson's proposal. USSR joined late (1934) and was expelled (1939). Germany and Japan withdrew.</p>
+                                </div>
+                                <div class="masonry-item glass-panel p-4 rounded-lg border border-red-500/30">
+                                    <h5 class="font-semibold text-red-300 mb-2"><i class="fas fa-gavel mr-2"></i>Unanimity Requirement</h5>
+                                    <p class="text-sm text-gray-300">All decisions required unanimous consent. One dissenting vote could block action, paralyzing responses to aggression.</p>
+                                </div>
+                                <div class="masonry-item glass-panel p-4 rounded-lg border border-red-500/30">
+                                    <h5 class="font-semibold text-red-300 mb-2"><i class="fas fa-shield-alt mr-2"></i>No Enforcement Power</h5>
+                                    <p class="text-sm text-gray-300">Lacked military force. Economic sanctions were voluntary and often ignored by major powers protecting interests.</p>
+                                </div>
+                                <div class="masonry-item glass-panel p-4 rounded-lg border border-red-500/30">
+                                    <h5 class="font-semibold text-red-300 mb-2"><i class="fas fa-handshake-slash mr-2"></i>Weak Arbitration</h5>
+                                    <p class="text-sm text-gray-300">Dispute resolution non-binding. Italy, Japan, and Germany simply ignored League resolutions when inconvenient.</p>
+                                </div>
+                                <div class="masonry-item glass-panel p-4 rounded-lg border border-red-500/30">
+                                    <h5 class="font-semibold text-red-300 mb-2"><i class="fas fa-globe-europe mr-2"></i>Colonial Bias</h5>
+                                    <p class="text-sm text-gray-300">Dominated by European imperial powers. Failed to address colonialism as root of conflict, appearing as "winners' club."</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Q5: UN Pillars -->
+                        <div class="glass-panel rounded-xl p-6 border-l-4 border-amber-500">
+                            <h4 class="text-lg font-semibold text-amber-300 mb-4 flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-full bg-amber-500/20 flex items-center justify-center text-sm">5</span>
+                                UN's Four Pillars of Promotion
+                            </h4>
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="bg-gradient-to-br from-blue-900/40 to-blue-800/20 p-5 rounded-xl border border-blue-500/30">
+                                    <div class="flex items-center gap-3 mb-3">
+                                        <div class="w-10 h-10 rounded-lg bg-blue-500/30 flex items-center justify-center">
+                                            <i class="fas fa-dove text-blue-300"></i>
+                                        </div>
+                                        <h5 class="font-bold text-blue-200">International Peace & Security</h5>
+                                    </div>
+                                    <ul class="space-y-2 text-sm text-gray-300">
+                                        <li class="flex items-start gap-2"><i class="fas fa-check text-blue-400 mt-1"></i><span>Peacekeeping operations (Blue Helmets) in conflict zones</span></li>
+                                        <li class="flex items-start gap-2"><i class="fas fa-check text-blue-400 mt-1"></i><span>Security Council sanctions and authorization of force</span></li>
+                                        <li class="flex items-start gap-2"><i class="fas fa-check text-blue-400 mt-1"></i><span>Conflict prevention through early warning systems</span></li>
+                                        <li class="flex items-start gap-2"><i class="fas fa-check text-blue-400 mt-1"></i><span>Disarmament treaties (NPT, Chemical Weapons Convention)</span></li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="bg-gradient-to-br from-purple-900/40 to-purple-800/20 p-5 rounded-xl border border-purple-500/30">
+                                    <div class="flex items-center gap-3 mb-3">
+                                        <div class="w-10 h-10 rounded-lg bg-purple-500/30 flex items-center justify-center">
+                                            <i class="fas fa-hand-holding-heart text-purple-300"></i>
+                                        </div>
+                                        <h5 class="font-bold text-purple-200">Human Rights</h5>
+                                    </div>
+                                    <ul class="space-y-2 text-sm text-gray-300">
+                                        <li class="flex items-start gap-2"><i class="fas fa-check text-purple-400 mt-1"></i><span>Universal Declaration of Human Rights (1948)</span></li>
+                                        <li class="flex items-start gap-2"><i class="fas fa-check text-purple-400 mt-1"></i><span>Human Rights Council monitoring violations</span></li>
+                                        <li class="flex items-start gap-2"><i class="fas fa-check text-purple-400 mt-1"></i><span>International Criminal Court for atrocities</span></li>
+                                        <li class="flex items-start gap-2"><i class="fas fa-check text-purple-400 mt-1"></i><span>Protection of refugees (UNHCR) and minorities</span></li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="bg-gradient-to-br from-green-900/40 to-green-800/20 p-5 rounded-xl border border-green-500/30">
+                                    <div class="flex items-center gap-3 mb-3">
+                                        <div class="w-10 h-10 rounded-lg bg-green-500/30 flex items-center justify-center">
+                                            <i class="fas fa-chart-line text-green-300"></i>
+                                        </div>
+                                        <h5 class="font-bold text-green-200">Economic & Social Development</h5>
+                                    </div>
+                                    <ul class="space-y-2 text-sm text-gray-300">
+                                        <li class="flex items-start gap-2"><i class="fas fa-check text-green-400 mt-1"></i><span>Sustainable Development Goals (SDGs 2030)</span></li>
+                                        <li class="flex items-start gap-2"><i class="fas fa-check text-green-400 mt-1"></i><span>UNDP poverty reduction programs</span></li>
+                                        <li class="flex items-start gap-2"><i class="fas fa-check text-green-400 mt-1"></i><span>WHO health initiatives and disease eradication</span></li>
+                                        <li class="flex items-start gap-2"><i class="fas fa-check text-green-400 mt-1"></i><span>UNESCO education and cultural preservation</span></li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="bg-gradient-to-br from-amber-900/40 to-amber-800/20 p-5 rounded-xl border border-amber-500/30">
+                                    <div class="flex items-center gap-3 mb-3">
+                                        <div class="w-10 h-10 rounded-lg bg-amber-500/30 flex items-center justify-center">
+                                            <i class="fas fa-hands-helping text-amber-300"></i>
+                                        </div>
+                                        <h5 class="font-bold text-amber-200">Humanitarian Assistance</h5>
+                                    </div>
+                                    <ul class="space-y-2 text-sm text-gray-300">
+                                        <li class="flex items-start gap-2"><i class="fas fa-check text-amber-400 mt-1"></i><span>WFP food aid to 80+ million people annually</span></li>
+                                        <li class="flex items-start gap-2"><i class="fas fa-check text-amber-400 mt-1"></i><span>OCHA coordination of disaster response</span></li>
+                                        <li class="flex items-start gap-2"><i class="fas fa-check text-amber-400 mt-1"></i><span>UNICEF child protection and vaccination</span></li>
+                                        <li class="flex items-start gap-2"><i class="fas fa-check text-amber-400 mt-1"></i><span>UNRWA support for Palestinian refugees</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Part B: Six Major Organs -->
+            <div class="mb-16">
+                <div class="topic-card glass-panel rounded-2xl p-6 mb-6" onclick="toggleSection('un-organs')">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-purple-500/20 flex items-center justify-center text-purple-400">
+                                <i class="fas fa-sitemap text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-white">B. The Six Major Organs of the UN</h3>
+                                <p class="text-gray-400 text-sm mt-1">Structure, Powers, and Functions</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down chevron text-gray-400 text-xl" id="chevron-un-organs"></i>
+                    </div>
+                </div>
+
+                <div id="un-organs" class="expandable-content">
+                    <div class="grid gap-6">
+                        
+                        <!-- General Assembly -->
+                        <div class="organ-card rounded-xl p-6">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-400 font-bold text-lg">1</div>
+                                <h4 class="text-xl font-bold text-white">General Assembly (GA)</h4>
+                                <span class="ml-auto px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs font-medium">Most Representative</span>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="space-y-3">
+                                    <div class="flex items-start gap-3">
+                                        <i class="fas fa-users text-blue-400 mt-1"></i>
+                                        <div>
+                                            <h5 class="font-semibold text-white text-sm">Composition</h5>
+                                            <p class="text-sm text-gray-400">All 193 member states. Each state has one vote regardless of size (equal sovereignty principle). Meets annually in September at UN Headquarters, New York.</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <i class="fas fa-bolt text-blue-400 mt-1"></i>
+                                        <div>
+                                            <h5 class="font-semibold text-white text-sm">Powers</h5>
+                                            <p class="text-sm text-gray-400">Discusses any UN Charter matters; makes recommendations (non-binding); approves budget; elects non-permanent SC members; admits new members (2/3 majority).</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="bg-blue-900/20 rounded-lg p-4 border border-blue-500/20">
+                                    <h5 class="font-semibold text-blue-300 mb-2"><i class="fas fa-landmark mr-2"></i>Example Issue: Climate Action</h5>
+                                    <p class="text-sm text-gray-300 mb-2">The GA has passed numerous resolutions on climate change, including:</p>
+                                    <ul class="text-sm text-gray-400 space-y-1 list-disc list-inside">
+                                        <li>Resolution 66/288 (2012): The Future We Want (Rio+20)</li>
+                                        <li>Annual resolutions urging climate ambition</li>
+                                        <li>Declaration of "climate emergency" (2019)</li>
+                                    </ul>
+                                    <p class="text-xs text-gray-500 mt-2 italic">While not legally binding, these create normative pressure and guide national policies.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Security Council -->
+                        <div class="organ-card rounded-xl p-6" style="border-left-color: #ef4444;">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-12 h-12 rounded-full bg-red-500/20 flex items-center justify-center text-red-400 font-bold text-lg">2</div>
+                                <h4 class="text-xl font-bold text-white">Security Council (SC)</h4>
+                                <span class="ml-auto px-3 py-1 rounded-full bg-red-500/20 text-red-300 text-xs font-medium">Most Powerful</span>
+                            </div>
+                            
+                            <div class="space-y-4">
+                                <div class="grid md:grid-cols-3 gap-4">
+                                    <div class="glass-panel p-4 rounded-lg">
+                                        <h5 class="font-semibold text-red-300 mb-2">Primary Responsibility</h5>
+                                        <p class="text-sm text-gray-300">Maintenance of international peace and security. Only body with binding decisions (Chapter VII). Can authorize sanctions and military force.</p>
+                                    </div>
+                                    <div class="glass-panel p-4 rounded-lg">
+                                        <h5 class="font-semibold text-red-300 mb-2">Composition</h5>
+                                        <p class="text-sm text-gray-300"><strong class="text-white">P5:</strong> China, France, Russia, UK, US (permanent)<br>
+                                        <strong class="text-white">E10:</strong> 10 non-permanent members elected for 2-year terms by GA</p>
+                                    </div>
+                                    <div class="glass-panel p-4 rounded-lg">
+                                        <h5 class="font-semibold text-red-300 mb-2">Veto Power</h5>
+                                        <p class="text-sm text-gray-300">Any P5 member can block substantive resolutions. Designed to prevent SC action against major powers, ensuring their participation.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="highlight-box p-4 rounded-lg">
+                                    <h5 class="font-semibold text-amber-300 mb-2"><i class="fas fa-history mr-2"></i>Veto Example: Syria Conflict (2011-2022)</h5>
+                                    <p class="text-sm text-gray-300">Russia and China vetoed <strong>16 resolutions</strong> on Syria, blocking:</p>
+                                    <ul class="text-sm text-gray-400 mt-2 space-y-1 list-disc list-inside">
+                                        <li>Ceasefire demands in Aleppo (2016)</li>
+                                        <li>Chemical weapons investigations</li>
+                                        <li>Cross-border aid delivery mechanisms</li>
+                                        <li>Accountability for war crimes</li>
+                                    </ul>
+                                    <p class="text-xs text-gray-500 mt-2">This paralyzed UN response to the humanitarian catastrophe, demonstrating how veto power can prevent action even amid mass atrocities.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- International Court of Justice -->
+                        <div class="organ-card rounded-xl p-6" style="border-left-color: #8b5cf6;">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center text-purple-400 font-bold text-lg">3</div>
+                                <h4 class="text-xl font-bold text-white">International Court of Justice (ICJ)</h4>
+                            </div>
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <div class="flex items-center gap-3 mb-3">
+                                        <i class="fas fa-map-marker-alt text-purple-400"></i>
+                                        <div>
+                                            <h5 class="font-semibold text-white">Location</h5>
+                                            <p class="text-gray-400 text-sm">Peace Palace, The Hague, Netherlands (since 1946)</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-3">
+                                        <i class="fas fa-balance-scale text-purple-400"></i>
+                                        <div>
+                                            <h5 class="font-semibold text-white">Case Types</h5>
+                                            <ul class="text-sm text-gray-400 space-y-1 mt-1">
+                                                <li>• Contentious cases between states (consensual jurisdiction)</li>
+                                                <li>• Advisory opinions on legal questions (GA/SC requests)</li>
+                                                <li>• Interpretation of treaties, state responsibility, maritime boundaries</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="bg-purple-900/20 p-4 rounded-lg border border-purple-500/20">
+                                    <h5 class="font-semibold text-purple-300 mb-2">Importance for Peaceful Settlement</h5>
+                                    <p class="text-sm text-gray-300 mb-2">The ICJ provides:</p>
+                                    <ul class="text-sm text-gray-400 space-y-2">
+                                        <li class="flex items-start gap-2"><i class="fas fa-gavel text-purple-400 mt-1"></i><span>Legal alternative to armed conflict (Nicaragua v. USA, 1986)</span></li>
+                                        <li class="flex items-start gap-2"><i class="fas fa-book text-purple-400 mt-1"></i><span>Authoritative interpretation of international law</span></li>
+                                        <li class="flex items-start gap-2"><i class="fas fa-handshake text-purple-400 mt-1"></i><span>Final resolution of territorial disputes (Botswana/Namibia, 1999)</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Secretariat -->
+                        <div class="organ-card rounded-xl p-6" style="border-left-color: #10b981;">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-12 h-12 rounded-full bg-green-500/20 flex items-center justify-center text-green-400 font-bold text-lg">4</div>
+                                <h4 class="text-xl font-bold text-white">Secretariat</h4>
+                            </div>
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="space-y-4">
+                                    <div>
+                                        <h5 class="font-semibold text-green-300 mb-2">Secretary-General Responsibilities</h5>
+                                        <ul class="text-sm text-gray-300 space-y-2">
+                                            <li class="flex items-start gap-2"><span class="text-green-400">▸</span>Chief administrative officer of the UN</li>
+                                            <li class="flex items-start gap-2"><span class="text-green-400">▸</span>Article 99: Can bring threats to peace to SC attention</li>
+                                            <li class="flex items-start gap-2"><span class="text-green-400">▸</span>Good offices: Mediation in conflicts (e.g., Cyprus, Myanmar)</li>
+                                            <li class="flex items-start gap-2"><span class="text-green-400">▸</span>Spokesperson for UN values and international public opinion</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="bg-green-900/20 p-4 rounded-lg border border-green-500/20">
+                                    <h5 class="font-semibold text-green-300 mb-2">Supporting Other Organs</h5>
+                                    <div class="space-y-3 text-sm">
+                                        <div class="flex items-center gap-2">
+                                            <div class="w-2 h-2 rounded-full bg-green-400"></div>
+                                            <span class="text-gray-300">Prepares agenda and documentation for GA/SC meetings</span>
+                                        </div>
+                                        <div class="flex items-center gap-2">
+                                            <div class="w-2 h-2 rounded-full bg-green-400"></div>
+                                            <span class="text-gray-300">Administers peacekeeping operations (field missions)</span>
+                                        </div>
+                                        <div class="flex items-center gap-2">
+                                            <div class="w-2 h-2 rounded-full bg-green-400"></div>
+                                            <span class="text-gray-300">Coordinates specialized agencies (WHO, UNESCO, etc.)</span>
+                                        </div>
+                                        <div class="flex items-center gap-2">
+                                            <div class="w-2 h-2 rounded-full bg-green-400"></div>
+                                            <span class="text-gray-300">Manages UN budget and personnel (37,000+ staff worldwide)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ECOSOC -->
+                        <div class="organ-card rounded-xl p-6" style="border-left-color: #f59e0b;">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-12 h-12 rounded-full bg-amber-500/20 flex items-center justify-center text-amber-400 font-bold text-lg">5</div>
+                                <h4 class="text-xl font-bold text-white">Economic and Social Council (ECOSOC)</h4>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="grid md:grid-cols-2 gap-6">
+                                    <div>
+                                        <h5 class="font-semibold text-amber-300 mb-3">Coordination & Oversight</h5>
+                                        <p class="text-sm text-gray-300 mb-3">ECOSOC oversees 70%+ of UN human and financial resources through:</p>
+                                        <ul class="text-sm text-gray-400 space-y-2">
+                                            <li>• <strong class="text-white">Specialized Agencies:</strong> WHO, ILO, FAO, UNESCO, IMF, World Bank</li>
+                                            <li>• <strong class="text-white">Functional Commissions:</strong> Human Rights, Narcotic Drugs, Crime Prevention</li>
+                                            <li>• <strong class="text-white">Regional Commissions:</strong> ECE, ECA, ESCAP, ECLAC, ESCWA</li>
+                                        </ul>
+                                    </div>
+                                    <div class="bg-amber-900/20 p-4 rounded-lg border border-amber-500/20">
+                                        <h5 class="font-semibold text-amber-300 mb-2">Sustainable Development Role</h5>
+                                        <p class="text-sm text-gray-300">Coordinates implementation of the 2030 Agenda for Sustainable Development:</p>
+                                        <ul class="text-sm text-gray-400 mt-2 space-y-1 list-disc list-inside">
+                                            <li>High-Level Political Forum (HLPF) annual reviews</li>
+                                            <li>Integration of economic, social, environmental policies</li>
+                                            <li>Follow-up and review of SDG progress</li>
+                                            <li>Partnerships with civil society and private sector</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Trusteeship Council -->
+                        <div class="organ-card rounded-xl p-6" style="border-left-color: #6b7280; opacity: 0.8;">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-12 h-12 rounded-full bg-gray-500/20 flex items-center justify-center text-gray-400 font-bold text-lg">6</div>
+                                <h4 class="text-xl font-bold text-white">Trusteeship Council</h4>
+                                <span class="ml-auto px-3 py-1 rounded-full bg-gray-500/20 text-gray-300 text-xs font-medium">Currently Inactive</span>
+                            </div>
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <h5 class="font-semibold text-gray-300 mb-2">Original Purpose</h5>
+                                    <p class="text-sm text-gray-400 mb-4">Established under Chapters XII and XIII of UN Charter to supervise 11 Trust Territories—colonies and territories detached from enemy states after WWII—preparing them for self-government or independence.</p>
+                                    <div class="bg-gray-800/50 p-3 rounded-lg">
+                                        <p class="text-xs text-gray-500">Last territory: Palau (independent 1994)</p>
+                                    </div>
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold text-gray-300 mb-2">Decolonization Significance</h5>
+                                    <p class="text-sm text-gray-400">Its inactivity since 1994 represents the success of decolonization:</p>
+                                    <ul class="text-sm text-gray-500 mt-2 space-y-1 list-disc list-inside">
+                                        <li>All trust territories achieved independence</li>
+                                        <li>End of formal colonial administration system</li>
+                                        <li>Transition to new forms of self-determination</li>
+                                        <li>Council now meets only when requested (last: 2012)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Topic 2: The Global Divides -->
+    <section id="topic2" class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-900/50">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-12 text-center">
+                <h2 class="display-font text-4xl font-bold mb-4">Topic 2: The Global Divides</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-amber-500 to-red-500 mx-auto rounded-full"></div>
+            </div>
+
+            <!-- Part A: Origins -->
+            <div class="mb-16">
+                <div class="topic-card glass-panel rounded-2xl p-6 mb-6" onclick="toggleSection('divides-origins')">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-amber-500/20 flex items-center justify-center text-amber-400">
+                                <i class="fas fa-code-branch text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-white">A. Origins of the Global Divides</h3>
+                                <p class="text-gray-400 text-sm mt-1">Historical Context and Terminology</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down chevron text-gray-400 text-xl" id="chevron-divides-origins"></i>
+                    </div>
+                </div>
+
+                <div id="divides-origins" class="expandable-content active">
+                    <div class="space-y-6">
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="glass-panel rounded-xl p-6">
+                                <h4 class="text-lg font-semibold text-amber-300 mb-3">What is "Global Divide"?</h4>
+                                <p class="text-gray-300 leading-relaxed mb-4">The <strong class="text-white">Global Divide</strong> refers to the systemic, structural inequalities between nations regarding wealth, power, technology, and development opportunities. It represents the stratification of the international system into hierarchical tiers based on economic and political capabilities rather than just geography.</p>
+                                <div class="bg-amber-900/20 p-3 rounded-lg border border-amber-500/20">
+                                    <p class="text-sm text-amber-200"><i class="fas fa-lightbulb mr-2"></i>Key Insight: It's a functional division of labor and power, not just a map line.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="glass-panel rounded-xl p-6">
+                                <h4 class="text-lg font-semibold text-blue-300 mb-3">Cold War's Shaping Influence</h4>
+                                <p class="text-gray-300 leading-relaxed mb-3">The Cold War (1947-1991) created a <strong class="text-white">bipolar world structure</strong> that institutionalized global divisions:</p>
+                                <ul class="space-y-2 text-sm text-gray-400">
+                                    <li class="flex items-start gap-2"><i class="fas fa-shield-alt text-blue-400 mt-1"></i><span><strong>Ideological Blocs:</strong> Capitalist West vs. Communist East forced non-aligned nations to choose sides or form Non-Aligned Movement (1961)</span></li>
+                                    <li class="flex items-start gap-2"><i class="fas fa-dollar-sign text-green-400 mt-1"></i><span><strong>Economic Systems:</strong> Bretton Woods institutions (IMF/World Bank) for West; COMECON for East</span></li>
+                                    <li class="flex items-start gap-2"><i class="fas fa-bomb text-red-400 mt-1"></i><span><strong>Proxy Wars:</strong> Korea, Vietnam, Afghanistan reinforced development disparities</span></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="glass-panel rounded-xl p-6 border-l-4 border-purple-500">
+                            <h4 class="text-lg font-semibold text-purple-300 mb-4">Terminology Evolution</h4>
+                            <div class="comparison-slider">
+                                <div class="glass-panel p-5 rounded-xl">
+                                    <h5 class="font-bold text-white mb-3 border-b border-white/10 pb-2">Old Classification</h5>
+                                    <div class="space-y-3 text-sm">
+                                        <div class="flex items-center gap-3 p-2 bg-blue-900/30 rounded">
+                                            <div class="w-3 h-3 rounded-full bg-blue-500"></div>
+                                            <div>
+                                                <span class="font-semibold text-blue-300">First World</span>
+                                                <p class="text-xs text-gray-400">US, Western Europe, Japan (Capitalist bloc)</p>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center gap-3 p-2 bg-red-900/30 rounded">
+                                            <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                                            <div>
+                                                <span class="font-semibold text-red-300">Second World</span>
+                                                <p class="text-xs text-gray-400">USSR, Eastern Europe, China (Communist bloc)</p>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center gap-3 p-2 bg-green-900/30 rounded">
+                                            <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                                            <div>
+                                                <span class="font-semibold text-green-300">Third World</span>
+                                                <p class="text-xs text-gray-400">Non-aligned, developing nations (Africa, Asia, Latin America)</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p class="text-xs text-gray-500 mt-3 italic">Outdated post-Cold War; pejorative "Third World" connotation</p>
+                                </div>
+                                
+                                <div class="vs-badge">VS</div>
+                                
+                                <div class="glass-panel p-5 rounded-xl">
+                                    <h5 class="font-bold text-white mb-3 border-b border-white/10 pb-2">Current Classification</h5>
+                                    <div class="space-y-3 text-sm">
+                                        <div class="flex items-center gap-3 p-2 bg-indigo-900/30 rounded">
+                                            <div class="w-3 h-3 rounded-full bg-indigo-500"></div>
+                                            <div>
+                                                <span class="font-semibold text-indigo-300">Global North</span>
+                                                <p class="text-xs text-gray-400">Developed, industrialized, high-HDI countries</p>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center gap-3 p-2 bg-orange-900/30 rounded">
+                                            <div class="w-3 h-3 rounded-full bg-orange-500"></div>
+                                            <div>
+                                                <span class="font-semibold text-orange-300">Global South</span>
+                                                <p class="text-xs text-gray-400">Developing, emerging economies, formerly colonized</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p class="text-xs text-gray-500 mt-3 italic">Functional/economic; acknowledges power dynamics; preferred in IR</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="highlight-box p-6 rounded-xl">
+                            <h4 class="text-lg font-semibold text-amber-300 mb-3"><i class="fas fa-globe-americas mr-2"></i>Why Not Strictly Geographical?</h4>
+                            <p class="text-gray-300 mb-4">The North-South divide is <strong class="text-white">socio-economic and political</strong>, not latitudinal:</p>
+                            <div class="grid md:grid-cols-3 gap-4 text-sm">
+                                <div class="glass-panel p-3 rounded-lg">
+                                    <h5 class="font-semibold text-white mb-2">"North" in South</h5>
+                                    <p class="text-gray-400">Australia, New Zealand, Singapore, Israel—geographically southern but economically "Northern"</p>
+                                </div>
+                                <div class="glass-panel p-3 rounded-lg">
+                                    <h5 class="font-semibold text-white mb-2">"South" in North</h5>
+                                    <p class="text-gray-400">Mexico (OECD but developing), parts of Southern US with developing-world indicators</p>
+                                </div>
+                                <div class="glass-panel p-3 rounded-lg">
+                                    <h5 class="font-semibold text-white mb-2">Historical Construction</h5>
+                                    <p class="text-gray-400">Based on colonial history, industrialization timing, and position in global value chains</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Global North -->
+            <div class="mb-16">
+                <div class="topic-card glass-panel rounded-2xl p-6 mb-6" onclick="toggleSection('global-north')">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-indigo-500/20 flex items-center justify-center text-indigo-400">
+                                <i class="fas fa-arrow-trend-up text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-white">B & C. The Global North</h3>
+                                <p class="text-gray-400 text-sm mt-1">Characteristics, Contributions, and Threats</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down chevron text-gray-400 text-xl" id="chevron-global-north"></i>
+                    </div>
+                </div>
+
+                <div id="global-north" class="expandable-content">
+                    
+                    <!-- Characteristics -->
+                    <div class="mb-8">
+                        <h4 class="text-xl font-semibold text-indigo-300 mb-4 flex items-center gap-2">
+                            <i class="fas fa-star"></i> Characteristics
+                        </h4>
+                        <div class="characteristic-grid">
+                            <div class="char-card p-5 rounded-xl">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center text-blue-400">
+                                        <i class="fas fa-users"></i>
+                                    </div>
+                                    <h5 class="font-bold text-white">Population</h5>
+                                </div>
+                                <p class="text-sm text-gray-300">~1.2 billion people (15% of world population). Aging demographics, low fertility rates (1.5-1.8 children/woman), high urbanization (>80%), declining working-age populations requiring immigration.</p>
+                            </div>
+
+                            <div class="char-card p-5 rounded-xl">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="w-10 h-10 rounded-lg bg-green-500/20 flex items-center justify-center text-green-400">
+                                        <i class="fas fa-coins"></i>
+                                    </div>
+                                    <h5 class="font-bold text-white">Economy & Wealth</h5>
+                                </div>
+                                <p class="text-sm text-gray-300">Controls ~60% of world GDP despite small population. High GDP per capita ($40,000-$80,000+). Post-industrial service economies (finance, tech, R&D). Dominates global financial institutions and reserve currencies (USD, EUR, JPY).</p>
+                            </div>
+
+                            <div class="char-card p-5 rounded-xl">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center text-purple-400">
+                                        <i class="fas fa-landmark"></i>
+                                    </div>
+                                    <h5 class="font-bold text-white">Government & Politics</h5>
+                                </div>
+                                <p class="text-sm text-gray-300">Liberal democracies with strong institutions, rule of law, and separation of powers. High scores on Democracy Index and Corruption Perceptions Index. Stable governance with peaceful power transitions. Active civil society and free press.</p>
+                            </div>
+
+                            <div class="char-card p-5 rounded-xl">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="w-10 h-10 rounded-lg bg-cyan-500/20 flex items-center justify-center text-cyan-400">
+                                        <i class="fas fa-microchip"></i>
+                                    </div>
+                                    <h5 class="font-bold text-white">Technology & Innovation</h5>
+                                </div>
+                                <p class="text-sm text-gray-300">R&D spending >2.5% of GDP. Dominate patent registrations and Nobel Prizes. Leaders in AI, biotechnology, quantum computing, and clean energy. Silicon Valley, Boston, Munich, Tokyo as innovation hubs. 90%+ internet penetration.</p>
+                            </div>
+
+                            <div class="char-card p-5 rounded-xl">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="w-10 h-10 rounded-lg bg-pink-500/20 flex items-center justify-center text-pink-400">
+                                        <i class="fas fa-heartbeat"></i>
+                                    </div>
+                                    <h5 class="font-bold text-white">Social & Welfare Services</h5>
+                                </div>
+                                <p class="text-sm text-gray-300">Universal healthcare systems (NHS, Medicare, Bismarck models). Free primary/secondary education; high tertiary enrollment (>50%). Comprehensive social safety nets, unemployment insurance, pension systems. High HDI (0.85-0.95+).</p>
+                            </div>
+
+                            <div class="char-card p-5 rounded-xl">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="w-10 h-10 rounded-lg bg-amber-500/20 flex items-center justify-center text-amber-400">
+                                        <i class="fas fa-smile"></i>
+                                    </div>
+                                    <h5 class="font-bold text-white">Quality of Life</h5>
+                                </div>
+                                <p class="text-sm text-gray-300">Life expectancy 78-85 years. Low infant mortality (<5 per 1,000). High subjective well-being scores. Access to clean water, sanitation, nutrition. Environmental regulations and work-life balance norms. High purchasing power parity.</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 glass-panel p-4 rounded-lg">
+                            <h5 class="font-semibold text-white mb-2"><i class="fas fa-map mr-2 text-indigo-400"></i>Examples:</h5>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-sm">USA</span>
+                                <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-sm">Canada</span>
+                                <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-sm">EU (27 states)</span>
+                                <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-sm">UK</span>
+                                <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-sm">Norway</span>
+                                <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-sm">Switzerland</span>
+                                <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-sm">Japan</span>
+                                <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-sm">South Korea</span>
+                                <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-sm">Australia</span>
+                                <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-sm">New Zealand</span>
+                                <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-sm">Israel</span>
+                                <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-sm">Singapore</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contributions -->
+                    <div class="mb-8">
+                        <h4 class="text-xl font-semibold text-green-300 mb-4 flex items-center gap-2">
+                            <i class="fas fa-hand-holding-heart"></i> Contributions to the World
+                        </h4>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="glass-panel p-5 rounded-xl border-l-4 border-green-500">
+                                <h5 class="font-semibold text-white mb-2">Scientific & Medical Innovation</h5>
+                                <p class="text-sm text-gray-400">Developed mRNA vaccines, HIV treatment, insulin, antibiotics. Open-source research and patent pools for global health. CERN, NASA, ESA push knowledge boundaries.</p>
+                            </div>
+                            <div class="glass-panel p-5 rounded-xl border-l-4 border-blue-500">
+                                <h5 class="font-semibold text-white mb-2">Development Assistance</h5>
+                                <p class="text-sm text-gray-400">ODA (Official Development Assistance): $200+ billion annually. USAID, DFID, GIZ build infrastructure and capacity. Green Climate Fund for mitigation/adaptation.</p>
+                            </div>
+                            <div class="glass-panel p-5 rounded-xl border-l-4 border-purple-500">
+                                <h5 class="font-semibold text-white mb-2">Global Public Goods</h5>
+                                <p class="text-sm text-gray-400">GPS technology (US), internet protocols, disaster monitoring satellites, global disease surveillance (CDC, ECDC), open-source software.</p>
+                            </div>
+                            <div class="glass-panel p-5 rounded-xl border-l-4 border-amber-500">
+                                <h5 class="font-semibold text-white mb-2">Normative Frameworks</h5>
+                                <p class="text-sm text-gray-400">Human rights regimes, environmental treaties (Montreal Protocol), labor standards (ILO), anti-corruption conventions (OECD Anti-Bribery).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Threats -->
+                    <div>
+                        <h4 class="text-xl font-semibold text-red-300 mb-4 flex items-center gap-2">
+                            <i class="fas fa-exclamation-triangle"></i> Threats Posed
+                        </h4>
+                        <div class="space-y-4">
+                            <div class="glass-panel p-5 rounded-xl border border-red-500/30 bg-red-900/10">
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-full bg-red-500/20 flex items-center justify-center text-red-400 flex-shrink-0">
+                                        <i class="fas fa-industry"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-semibold text-white mb-1">Environmental Degradation</h5>
+                                        <p class="text-sm text-gray-400">Historical responsibility for 70%+ of cumulative CO2 emissions. Overconsumption patterns (ecological footprint 4x higher than South). Export of toxic waste to Global South. Fast fashion and e-waste externalities.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="glass-panel p-5 rounded-xl border border-red-500/30 bg-red-900/10">
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-full bg-red-500/20 flex items-center justify-center text-red-400 flex-shrink-0">
+                                        <i class="fas fa-university"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-semibold text-white mb-1">Economic Exploitation</h5>
+                                        <p class="text-sm text-gray-400">Structural adjustment programs (1980s-90s) forced austerity. Tax havens drain $600B annually from South. Intellectual property restrictions limit generic medicines. Agricultural subsidies undermine Southern farmers.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="glass-panel p-5 rounded-xl border border-red-500/30 bg-red-900/10">
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-full bg-red-500/20 flex items-center justify-center text-red-400 flex-shrink-0">
+                                        <i class="fas fa-fighter-jet"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-semibold text-white mb-1">Militarization & Conflict</h5>
+                                        <p class="text-sm text-gray-400">Arms sales to conflict zones (75% of global arms trade). Military interventions with humanitarian consequences (Iraq, Libya). Nuclear proliferation risks. Military bases in Global South (800+ US bases).</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="glass-panel p-5 rounded-xl border border-red-500/30 bg-red-900/10">
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-full bg-red-500/20 flex items-center justify-center text-red-400 flex-shrink-0">
+                                        <i class="fas fa-brain"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-semibold text-white mb-1">Cultural Hegemony</h5>
+                                        <p class="text-sm text-gray-400">Media dominance (Hollywood, streaming) marginalizing local cultures. English language imperialism. Beauty standards and consumerism export. "Democracy promotion" as cover for regime change.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Global South -->
+            <div class="mb-16">
+                <div class="topic-card glass-panel rounded-2xl p-6 mb-6" onclick="toggleSection('global-south')">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-orange-500/20 flex items-center justify-center text-orange-400">
+                                <i class="fas fa-seedling text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-white">E, F & G. The Global South</h3>
+                                <p class="text-gray-400 text-sm mt-1">Characteristics, Contributions, and Threats</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down chevron text-gray-400 text-xl" id="chevron-global-south"></i>
+                    </div>
+                </div>
+
+                <div id="global-south" class="expandable-content">
+                    
+                    <!-- Characteristics -->
+                    <div class="mb-8">
+                        <h4 class="text-xl font-semibold text-orange-300 mb-4 flex items-center gap-2">
+                            <i class="fas fa-star"></i> Characteristics
+                        </h4>
+                        <div class="characteristic-grid">
+                            <div class="char-card p-5 rounded-xl">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="w-10 h-10 rounded-lg bg-orange-500/20 flex items-center justify-center text-orange-400">
+                                        <i class="fas fa-users"></i>
+                                    </div>
+                                    <h5 class="font-bold text-white">Population</h5>
+                                </div>
+                                <p class="text-sm text-gray-300">~6.8 billion people (85% of world population). Youth bulges (median age 18-30), high fertility rates (3-5 children/woman), rapid urbanization (often unplanned), rural-to-migration pressures.</p>
+                            </div>
+
+                            <div class="char-card p-5 rounded-xl">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="w-10 h-10 rounded-lg bg-yellow-500/20 flex items-center justify-center text-yellow-400">
+                                        <i class="fas fa-coins"></i>
+                                    </div>
+                                    <h5 class="font-bold text-white">Economy & Wealth</h5>
+                                </div>
+                                <p class="text-sm text-gray-300">~40% of world GDP but rising fast (BRICS growth). GDP per capita $1,000-$15,000. Dependent on commodity exports, manufacturing assembly, and remittances. High debt burdens and currency volatility. Vulnerable to capital flight.</p>
+                            </div>
+
+                            <div class="char-card p-5 rounded-xl">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="w-10 h-10 rounded-lg bg-red-500/20 flex items-center justify-center text-red-400">
+                                        <i class="fas fa-landmark"></i>
+                                    </div>
+                                    <h5 class="font-bold text-white">Government & Politics</h5>
+                                </div>
+                                <p class="text-sm text-gray-300">Mixed governance: emerging democracies (India, Brazil), authoritarian regimes (China, Gulf states), fragile states (Sahel). Colonial borders create ethnic tensions. Corruption challenges and weak institutions. External intervention in sovereignty.</p>
+                            </div>
+
+                            <div class="char-card p-5 rounded-xl">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="w-10 h-10 rounded-lg bg-teal-500/20 flex items-center justify-center text-teal-400">
+                                        <i class="fas fa-microchip"></i>
+                                    </div>
+                                    <h5 class="font-bold text-white">Technology & Infrastructure</h5>
+                                </div>
+                                <p class="text-sm text-gray-300">Leapfrogging landlines to mobile (high cell penetration). Tech hubs (Bangalore, Nairobi, Shenzhen) but digital divides persist. Infrastructure gaps (energy, transport, water). Technology transfer dependencies. Growing green energy adoption (solar).</p>
+                            </div>
+
+                            <div class="char-card p-5 rounded-xl">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="w-10 h-10 rounded-lg bg-pink-500/20 flex items-center justify-center text-pink-400">
+                                        <i class="fas fa-heartbeat"></i>
+                                    </div>
+                                    <h5 class="font-bold text-white">Social & Welfare Services</h5>
+                                </div>
+                                <p class="text-sm text-gray-300">Uneven healthcare: world-class facilities in cities, rural shortages. Out-of-pocket health expenses high. Primary education improving, tertiary limited. Informal social safety nets (extended families). HDI 0.50-0.75 (medium range).</p>
+                            </div>
+
+                            <div class="char-card p-5 rounded-xl">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="w-10 h-10 rounded-lg bg-indigo-500/20 flex items-center justify-center text-indigo-400">
+                                        <i class="fas fa-smile"></i>
+                                    </div>
+                                    <h5 class="font-bold text-white">Quality of Life</h5>
+                                </div>
+                                <p class="text-sm text-gray-300">Life expectancy 65-75 years (rising). Higher infant mortality (20-50 per 1,000). Informal housing (favelas, slums). Food insecurity and malnutrition pockets. Resilient community bonds. Growing middle class with consumer aspirations.</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 glass-panel p-4 rounded-lg">
+                            <h5 class="font-semibold text-white mb-2"><i class="fas fa-map mr-2 text-orange-400"></i>Examples:</h5>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 text-sm">China</span>
+                                <span class="px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 text-sm">India</span>
+                                <span class="px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 text-sm">Brazil</span>
+                                <span class="px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 text-sm">Indonesia</span>
+                                <span class="px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 text-sm">Nigeria</span>
+                                <span class="px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 text-sm">Mexico</span>
+                                <span class="px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 text-sm">South Africa</span>
+                                <span class="px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 text-sm">Egypt</span>
+                                <span class="px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 text-sm">Vietnam</span>
+                                <span class="px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 text-sm">Kenya</span>
+                                <span class="px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 text-sm">Bangladesh</span>
+                                <span class="px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 text-sm">Most of Africa, Asia, Latin America</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contributions -->
+                    <div class="mb-8">
+                        <h4 class="text-xl font-semibold text-green-300 mb-4 flex items-center gap-2">
+                            <i class="fas fa-hand-holding-heart"></i> Contributions to the World
+                        </h4>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="glass-panel p-5 rounded-xl border-l-4 border-green-500">
+                                <h5 class="font-semibold text-white mb-2">Economic Engine</h5>
+                                <p class="text-sm text-gray-400">Manufacturing hub (factory of the world). Commodity production (minerals, agriculture). Growing consumer markets (middle class expansion). Innovation in frugal engineering (jugaad, reverse innovation).</p>
+                            </div>
+                            <div class="glass-panel p-5 rounded-xl border-l-4 border-blue-500">
+                                <h5 class="font-semibold text-white mb-2">Cultural Diversity</h5>
+                                <p class="text-sm text-gray-400">Preservation of linguistic diversity (80% of world's languages). Traditional knowledge (medicine, agriculture). Cultural exports (Bollywood, K-pop, Afrobeats). Alternative development models (Ubuntu, Buen Vivir).</p>
+                            </div>
+                            <div class="glass-panel p-5 rounded-xl border-l-4 border-purple-500">
+                                <h5 class="font-semibold text-white mb-2">Global Peacekeeping</h5>
+                                <p class="text-sm text-gray-400">Provide majority of UN peacekeeping troops (Bangladesh, India, Rwanda, Ethiopia). South-South cooperation (technical assistance). Mediation in regional conflicts (African Union, ASEAN).</p>
+                            </div>
+                            <div class="glass-panel p-5 rounded-xl border-l-4 border-amber-500">
+                                <h5 class="font-semibold text-white mb-2">Climate Solutions</h5>
+                                <p class="text-sm text-gray-400">Major reforestation efforts (Ethiopia, China). Renewable energy leadership (Morocco solar, Brazil ethanol). Biodiversity conservation (Costa Rica, Gabon). Indigenous land management protecting 80% of world's biodiversity.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Threats -->
+                    <div>
+                        <h4 class="text-xl font-semibold text-red-300 mb-4 flex items-center gap-2">
+                            <i class="fas fa-exclamation-triangle"></i> Threats Posed
+                        </h4>
+                        <div class="space-y-4">
+                            <div class="glass-panel p-5 rounded-xl border border-red-500/30 bg-red-900/10">
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-full bg-red-500/20 flex items-center justify-center text-red-400 flex-shrink-0">
+                                        <i class="fas fa-virus"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-semibold text-white mb-1">Disease & Health Crises</h5>
+                                        <p class="text-sm text-gray-400">Emerging infectious diseases (zoonotic spillover hotspots). Antimicrobial resistance due to unregulated antibiotic use. Weak health systems enabling pandemic spread (Ebola, COVID-19 origins/amplification).</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="glass-panel p-5 rounded-xl border border-red-500/30 bg-red-900/10">
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-full bg-red-500/20 flex items-center justify-center text-red-400 flex-shrink-0">
+                                        <i class="fas fa-users-slash"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-semibold text-white mb-1">Conflict & Instability</h5>
+                                        <p class="text-sm text-gray-400">Intrastate conflicts (civil wars, ethnic violence) spilling across borders. Refugee crises (Syria, Venezuela, Myanmar, South Sudan). Terrorism and piracy (Sahel, Somalia). State collapse creating ungoverned spaces.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="glass-panel p-5 rounded-xl border border-red-500/30 bg-red-900/10">
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-full bg-red-500/20 flex items-center justify-center text-red-400 flex-shrink-0">
+                                        <i class="fas fa-tree"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-semibold text-white mb-1">Environmental Pressures</h5>
+                                        <p class="text-sm text-gray-400">Deforestation (Amazon, Congo, Southeast Asia). Desertification and land degradation (Sahel). Rapid industrialization without environmental safeguards. Water scarcity conflicts (Nile, Indus basins).</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="glass-panel p-5 rounded-xl border border-red-500/30 bg-red-900/10">
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-full bg-red-500/20 flex items-center justify-center text-red-400 flex-shrink-0">
+                                        <i class="fas fa-chart-line"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-semibold text-white mb-1">Economic Volatility</h5>
+                                        <p class="text-sm text-gray-400">Financial contagion risks (1997 Asian Financial Crisis, Argentine defaults). Resource nationalism disrupting supply chains. Debt defaults affecting global banking. Migration pressures from economic desperation.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Study Tools Section -->
+    <section id="study-tools" class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <div class="mb-12 text-center">
+                <h2 class="display-font text-4xl font-bold mb-4">Interactive Study Tools</h2>
+                <p class="text-gray-400">Test your knowledge and reinforce learning</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                
+                <!-- Flashcards -->
+                <div class="glass-panel rounded-2xl p-6">
+                    <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-2">
+                        <i class="fas fa-clone text-purple-400"></i>
+                        Key Concept Flashcards
+                    </h3>
+                    <div class="flashcard mb-6" onclick="flipCard(this)">
+                        <div class="flashcard-inner">
+                            <div class="flashcard-front">
+                                <div>
+                                    <p class="text-lg font-semibold text-white mb-2">What is the "Veto Power" in the UN Security Council?</p>
+                                    <p class="text-sm text-gray-400">Click to flip</p>
+                                </div>
+                            </div>
+                            <div class="flashcard-back">
+                                <div>
+                                    <p class="text-sm mb-2">The power of any P5 member (China, France, Russia, UK, US) to block substantive resolutions. It ensures Great Power consensus but can paralyze action during atrocities (e.g., Syria).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flashcard mb-6" onclick="flipCard(this)">
+                        <div class="flashcard-inner">
+                            <div class="flashcard-front">
+                                <div>
+                                    <p class="text-lg font-semibold text-white mb-2">Difference between Global North and First World?</p>
+                                    <p class="text-sm text-gray-400">Click to flip</p>
+                                </div>
+                            </div>
+                            <div class="flashcard-back">
+                                <div>
+                                    <p class="text-sm mb-2">"First World" is Cold War terminology (capitalist bloc) and outdated. "Global North" is economic/developmental—includes Australia/NZ (geographic South) and excludes former Second World states now developed.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex justify-center gap-2">
+                        <button onclick="prevFlashcard()" class="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-sm transition-colors">
+                            <i class="fas fa-arrow-left mr-1"></i> Previous
+                        </button>
+                        <button onclick="nextFlashcard()" class="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-sm transition-colors">
+                            Next <i class="fas fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quick Quiz -->
+                <div class="glass-panel rounded-2xl p-6">
+                    <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-2">
+                        <i class="fas fa-question-circle text-green-400"></i>
+                        Knowledge Check
+                    </h3>
+                    <div id="quiz-container">
+                        <div class="mb-4">
+                            <p class="text-white font-medium mb-3" id="quiz-question">Which UN organ can authorize military force against a state?</p>
+                            <div class="space-y-2" id="quiz-options">
+                                <div class="quiz-option p-3 rounded-lg border border-white/10 bg-white/5" onclick="checkAnswer(this, false)">
+                                    A. General Assembly
+                                </div>
+                                <div class="quiz-option p-3 rounded-lg border border-white/10 bg-white/5" onclick="checkAnswer(this, true)">
+                                    B. Security Council
+                                </div>
+                                <div class="quiz-option p-3 rounded-lg border border-white/10 bg-white/5" onclick="checkAnswer(this, false)">
+                                    C. International Court of Justice
+                                </div>
+                                <div class="quiz-option p-3 rounded-lg border border-white/10 bg-white/5" onclick="checkAnswer(this, false)">
+                                    D. Secretariat
+                                </div>
+                            </div>
+                        </div>
+                        <div id="quiz-feedback" class="hidden p-3 rounded-lg text-sm font-medium"></div>
+                        <button onclick="nextQuestion()" class="mt-4 w-full py-2 rounded-lg bg-gradient-to-r from-blue-600 to-purple-600 text-white font-medium hover:opacity-90 transition-opacity">
+                            Next Question
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Memory Aid -->
+            <div class="mt-8 glass-panel rounded-2xl p-6">
+                <h3 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+                    <i class="fas fa-brain text-amber-400"></i>
+                    Mnemonic Devices
+                </h3>
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div class="bg-indigo-900/30 p-4 rounded-lg border border-indigo-500/30">
+                        <h4 class="font-semibold text-indigo-300 mb-2">UN Organs: "GAS-SET"</h4>
+                        <p class="text-sm text-gray-400">General Assembly, Secretariat, Security Council, Economic (ECOSOC), Trusteeship, (International) Court</p>
+                    </div>
+                    <div class="bg-orange-900/30 p-4 rounded-lg border border-orange-500/30">
+                        <h4 class="font-semibold text-orange-300 mb-2">P5 Members: "F.R.U.C.C."</h4>
+                        <p class="text-sm text-gray-400">France, Russia, UK, China, Canada? No—<strong class="text-white">USA</strong>! (France, Russia, UK, China, US)</p>
+                    </div>
+                    <div class="bg-green-900/30 p-4 rounded-lg border border-green-500/30">
+                        <h4 class="font-semibold text-green-300 mb-2">Global North Traits: "TIPS"</h4>
+                        <p class="text-sm text-gray-400">Technology, Infrastructure, Political stability, Social services</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-4 border-t border-white/10">
+        <div class="max-w-7xl mx-auto text-center">
+            <div class="flex justify-center items-center gap-2 mb-4">
+                <i class="fas fa-graduation-cap text-blue-400 text-2xl"></i>
+                <span class="display-font text-2xl font-bold gradient-text">Global Studies</span>
+            </div>
+            <p class="text-gray-500 text-sm">Comprehensive study guide for Contemporary Global Governance and Global Divides</p>
+            <div class="mt-6 flex justify-center gap-4 text-gray-400">
+                <button onclick="scrollToSection('topic1')" class="hover:text-white transition-colors">Topic 1</button>
+                <span>•</span>
+                <button onclick="scrollToSection('topic2')" class="hover:text-white transition-colors">Topic 2</button>
+                <span>•</span>
+                <button onclick="scrollToSection('study-tools')" class="hover:text-white transition-colors">Study Tools</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top -->
+    <div class="scroll-indicator" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up text-white"></i>
+    </div>
+
+    <script>
+        // Toggle sections
+        function toggleSection(id) {
+            const content = document.getElementById(id);
+            const chevron = document.getElementById('chevron-' + id);
+            
+            if (content.classList.contains('active')) {
+                content.classList.remove('active');
+                chevron.classList.remove('active');
+            } else {
+                content.classList.add('active');
+                chevron.classList.add('active');
+            }
+        }
+
+        // Scroll functions
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Progress bar
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+        });
+
+        // Flashcard functionality
+        let currentCard = 0;
+        const flashcards = [
+            { q: "What is the 'Veto Power' in the UN Security Council?", a: "The power of any P5 member (China, France, Russia, UK, US) to block substantive resolutions. Ensures Great Power consensus but can paralyze action during atrocities (e.g., Syria)." },
+            { q: "Difference between Global North and First World?", a: "'First World' is Cold War terminology (capitalist bloc) and outdated. 'Global North' is economic/developmental—includes Australia/NZ (geographic South) and excludes former Second World states now developed." },
+            { q: "Why did the League of Nations fail?", a: "No USA membership, unanimity requirement paralyzed decisions, no enforcement power, unable to stop aggression by Italy/Japan/Germany, colonial bias." },
+            { q: "What makes the Security Council 'most powerful'?", a: "Only UN organ with binding decisions (Chapter VII), can authorize sanctions and military force, while GA only makes recommendations." },
+            { q: "What is 'Global Governance'?", a: "Collective management of common affairs through international institutions, rules, and processes transcending national boundaries—addressing interconnected challenges like climate change and pandemics." }
+        ];
+
+        function flipCard(element) {
+            element.classList.toggle('flipped');
+        }
+
+        function updateFlashcard() {
+            const card = document.querySelector('.flashcard-inner');
+            const front = card.querySelector('.flashcard-front div');
+            const back = card.querySelector('.flashcard-back div');
+            
+            card.parentElement.classList.remove('flipped');
+            setTimeout(() => {
+                front.innerHTML = `<p class="text-lg font-semibold text-white mb-2">${flashcards[currentCard].q}</p><p class="text-sm text-gray-400">Click to flip</p>`;
+                back.innerHTML = `<p class="text-sm mb-2">${flashcards[currentCard].a}</p>`;
+            }, 300);
+        }
+
+        function nextFlashcard() {
+            currentCard = (currentCard + 1) % flashcards.length;
+            updateFlashcard();
+        }
+
+        function prevFlashcard() {
+            currentCard = (currentCard - 1 + flashcards.length) % flashcards.length;
+            updateFlashcard();
+        }
+
+        // Quiz functionality
+        const questions = [
+            {
+                q: "Which UN organ can authorize military force against a state?",
+                options: ["General Assembly", "Security Council", "International Court of Justice", "Secretariat"],
+                correct: 1
+            },
+            {
+                q: "What percentage of world population lives in the Global South?",
+                options: ["15%", "40%", "60%", "85%"],
+                correct: 3
+            },
+            {
+                q: "Which is NOT a reason for the League of Nations' failure?",
+                options: ["USA never joined", "Veto power abuse", "Unanimity requirement", "No enforcement mechanism"],
+                correct: 1
+            },
+            {
+                q: "The Trusteeship Council is inactive because:",
+                options: ["It was replaced by ECOSOC", "All trust territories achieved independence", "It was vetoed by the P5", "It merged with the ICJ"],
+                correct: 1
+            }
+        ];
+
+        let currentQuestion = 0;
+
+        function loadQuestion() {
+            const q = questions[currentQuestion];
+            document.getElementById('quiz-question').textContent = q.q;
+            const optionsDiv = document.getElementById('quiz-options');
+            optionsDiv.innerHTML = '';
+            
+            q.options.forEach((opt, idx) => {
+                const div = document.createElement('div');
+                div.className = 'quiz-option p-3 rounded-lg border border-white/10 bg-white/5';
+                div.textContent = String.fromCharCode(65 + idx) + '. ' + opt;
+                div.onclick = function() { checkAnswer(this, idx === q.correct); };
+                optionsDiv.appendChild(div);
+            });
+            
+            document.getElementById('quiz-feedback').classList.add('hidden');
+        }
+
+        function checkAnswer(element, isCorrect) {
+            const feedback = document.getElementById('quiz-feedback');
+            const options = document.querySelectorAll('.quiz-option');
+            
+            options.forEach(opt => opt.style.pointerEvents = 'none');
+            
+            if (isCorrect) {
+                element.classList.add('correct');
+                feedback.textContent = '✓ Correct! Well done.';
+                feedback.className = 'p-3 rounded-lg text-sm font-medium bg-green-500/20 text-green-300 block';
+            } else {
+                element.classList.add('wrong');
+                feedback.textContent = '✗ Incorrect. The correct answer is highlighted.';
+                feedback.className = 'p-3 rounded-lg text-sm font-medium bg-red-500/20 text-red-300 block';
+                options[questions[currentQuestion].correct].classList.add('correct');
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestion = (currentQuestion + 1) % questions.length;
+            loadQuestion();
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            // Open first section by default
+            toggleSection('un-role');
+        });
+
+        // Dark mode toggle (placeholder for future functionality)
+        function toggleDarkMode() {
+            // Currently only dark mode exists, but structure allows toggle
+            alert('Dark mode is active! Light mode coming in future updates.');
+        }
+    </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
